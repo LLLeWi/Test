@@ -78,17 +78,17 @@ nav:
   - title: "홈"
     url: "/"
   - title: "소개·멤버"
-    url: "/about.html"
+    url: "/about/"
   - title: "수학"
-    url: "/math.html"
+    url: "/math/"
   - title: "광메카트로닉스"
-    url: "/optics.html"
+    url: "/optics/"
   - title: "정책학"
-    url: "/policy.html"
+    url: "/policy/"
   - title: "프로젝트·공모전"
-    url: "/projects.html"
+    url: "/projects/"
   - title: "전체 아카이브"
-    url: "/archive.html"
+    url: "/archive/"
 
 # 7. Jekyll 빌드 설정 (GitHub Pages 기본 내장 기능만 사용)
 markdown: kramdown
