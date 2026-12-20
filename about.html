@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "소개 및 멤버"
+permalink: /about/
 ---
 <main class="wrap">
   <div class="section-head">
@@ -34,7 +35,7 @@ title: "소개 및 멤버"
         <p class="member-bio">{{ m.bio }}</p>
       </div>
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
-        <a class="text-link" href="{{ '/archive.html' | relative_url }}?author={{ m.id | url_encode }}">작성한 글 보기 ↗</a>
+        <a class="text-link" href="{{ '/archive/' | relative_url }}?author={{ m.id | url_encode }}">작성한 글 보기 ↗</a>
         {% if m.github and m.github != "" %}
         <a class="section-note" href="{{ m.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         {% endif %}
