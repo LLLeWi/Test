@@ -15,8 +15,8 @@ lang: "ko"
 # 2. 배포 경로 설정 (매우 중요)
 # - 조직 루트 도메인(https://조직명.github.io/) 배포 시: baseurl: ""
 # - 저장소 하위 경로(https://아이디.github.io/저장소명/) 배포 시: baseurl: "/저장소명"
-url: "https://example.github.io"
-baseurl: ""
+url: "[https://lllewi.github.io](https://lllewi.github.io)"
+baseurl: "/Test"
 
 # 3. GitHub 및 연락처
 github_org_url: "https://github.com/your-org"
