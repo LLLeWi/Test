@@ -1,0 +1,82 @@
+{% comment %}
+  사용법: {% include post-list.html category="math" %} (category 생략 시 전체 글)
+{% endcomment %}
+
+{% assign target_posts = site.posts %}
+{% if include.category %}
+  {% assign target_posts = site.posts | where: "category", include.category %}
+{% endif %}
+
+{% assign all_tags = "" | split: "" %}
+{% for p in target_posts %}
+  {% unless p.draft == true %}
+    {% for t in p.tags %}
+      {% unless all_tags contains t %}
+        {% assign all_tags = all_tags | push: t %}
+      {% endunless %}
+    {% endfor %}
+  {% endunless %}
+{% endfor %}
+
+<div class="filter-controls" data-post-filter>
+  <div class="filter-group">
+    <span class="filter-label">작성자</span>
+    <div class="filter-bar" role="group" aria-label="작성자 필터">
+      <button type="button" class="filter-btn active" data-filter-author="all">전체</button>
+      {% for m in site.members %}
+      <button type="button" class="filter-btn" data-filter-author="{{ m.id | escape }}">{{ m.name }}</button>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if all_tags.size > 0 %}
+  <div class="filter-group">
+    <span class="filter-label">태그</span>
+    <div class="filter-bar" role="group" aria-label="태그 필터">
+      <button type="button" class="filter-btn active" data-filter-tag="all">전체</button>
+      {% for tag in all_tags %}
+      <button type="button" class="filter-btn" data-filter-tag="{{ tag | escape }}">#{{ tag }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="filter-group filter-sort-row">
+    <span class="section-note" id="postCountText"></span>
+    <select id="sortOrderSelect" class="sort-select" aria-label="정렬 기준">
+      <option value="newest">최신순</option>
+      <option value="oldest">오래된순</option>
+    </select>
+  </div>
+</div>
+
+<div class="article-list" id="filteredArticleList">
+  {% for post in target_posts %}
+    {% unless post.draft == true %}
+    {% assign cat_meta = site.categories_meta | where: "id", post.category | first %}
+    <article class="article-row"
+             data-date="{{ post.date | date: '%Y-%m-%d' }}"
+             data-author="{{ post.author | escape }}"
+             data-tags="{{ post.tags | join: ',' | escape }}">
+      <div class="article-date">
+        <div>{{ post.date | date: "%Y-%m-%d" }}</div>
+        <div class="article-author">{{ post.author }}</div>
+      </div>
+      <div>
+        <div class="tag">{% if cat_meta %}{{ cat_meta.name }}{% else %}{{ post.category | default: "Article" }}{% endif %}</div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 150 }}</p>
+        {% if post.tags and post.tags.size > 0 %}
+        <div class="member-tags" style="margin-top: 10px; margin-bottom: 0;">
+          {% for tag in post.tags %}
+          <span class="member-tag">#{{ tag }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </article>
+    {% endunless %}
+  {% endfor %}
+</div>
+
+<p class="empty-note" id="emptyFilterNote" style="display: none;">선택한 조건에 해당하는 글이 없습니다.</p>

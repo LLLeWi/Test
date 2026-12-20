@@ -1,0 +1,45 @@
+---
+layout: default
+title: "소개 및 멤버"
+---
+<main class="wrap">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">About &amp; Members</div>
+      <h1 class="page-h1">{{ site.title }} 소개</h1>
+    </div>
+  </div>
+
+  <div class="prose-block" style="margin-bottom: 48px;">
+    <p>{{ site.description }}</p>
+    <p>각자의 전공 영역에서 공부하고 실험한 내용뿐만 아니라, 세 사람이 함께 참여하는 해커톤·공모전 결과물과 포트폴리오를 체계적으로 기록하고 공유합니다.</p>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Team Members</div>
+      <h2>멤버 프로필</h2>
+    </div>
+    <span class="section-note">각 멤버의 글을 모아볼 수 있습니다.</span>
+  </div>
+
+  <div class="members-grid">
+    {% for m in site.members %}
+    <article class="member-card">
+      <div>
+        <div class="member-monogram" aria-hidden="true">{{ m.monogram }}</div>
+        <div class="tag">{{ m.major }}</div>
+        <h3>{{ m.name }}</h3>
+        <div class="member-affiliation">{{ m.affiliation }} · {{ m.role }}</div>
+        <p class="member-bio">{{ m.bio }}</p>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <a class="text-link" href="{{ '/archive.html' | relative_url }}?author={{ m.id | url_encode }}">작성한 글 보기 ↗</a>
+        {% if m.github and m.github != "" %}
+        <a class="section-note" href="{{ m.github }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</main>

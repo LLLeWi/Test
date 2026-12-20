@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {% assign page_title = page.title | default: site.title %}
+  {% assign full_title = site.title %}
+  {% if page.title and page.title != site.title %}
+    {% assign full_title = page.title | append: " — " | append: site.title %}
+  {% endif %}
+  {% assign page_desc = page.summary | default: page.description | default: site.description | strip_html | truncate: 160 %}
+
+  <title>{{ full_title }}</title>
+  <meta name="description" content="{{ page_desc | escape }}" />
+
+  <!-- Open Graph (카카오톡 · 디스코드 · SNS 공유 미리보기) -->
+  <meta property="og:title" content="{{ full_title | escape }}" />
+  <meta property="og:description" content="{{ page_desc | escape }}" />
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}" />
+  <meta property="og:url" content="{{ page.url | absolute_url }}" />
+  {% if page.image %}
+  <meta property="og:image" content="{{ page.image | absolute_url }}" />
+  {% endif %}
+
+  <!-- 기본 SVG 파비콘 (별도 이미지 없이도 깨지지 않음) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23101d35'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4f7fc' font-family='sans-serif' font-weight='800' font-size='22'>{{ site.logo_text | url_encode }}</text></svg>" />
+
+  <!-- 다크모드 깜빡임 방지 -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('site-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = savedTheme || (prefersDark ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts (Inter & Noto Sans KR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX (LaTeX 수식 렌더링) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mathtex-script-type.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Highlight.js (코드 블록 구문 강조) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css" id="hljs-light" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github-dark.min.css" id="hljs-dark" disabled />
+  <script defer src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/highlight.min.js"></script>
+
+  <!-- 공통 스타일시트 -->
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+
+  {% include header.html %}
+
+  <div id="main-content">
+    {{ content }}
+  </div>
+
+  {% include footer.html %}
+
+  <script defer src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>
